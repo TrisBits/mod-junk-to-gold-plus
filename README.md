@@ -12,6 +12,15 @@ Exceptions (items that will not be auto-sold):
 - Gray armor and weapons that are usable upgrades for the player's currently equipped gear.
 - Gray items currently needed for an active quest objective.
 
+## Junk that is already in your bags
+
+The loot hook only sees fresh pickups, so the module also runs a catch-up sweep: on a character's
+first update after logging in, it walks their backpack and bags (players and NPCBots alike) and
+converts anything junk-shaped, applying the same exceptions as above. Stock that predates the
+module, or that accumulated while it was disabled, is cleaned without waiting for the next loot
+event. Equipment, keyring and bank slots are never touched, and swept items are reported in sale
+chat like any other conversion.
+
 ## Installation
 
 This module is intended for AzerothCore.
@@ -122,3 +131,6 @@ cd ../..
 
 - `1`: Send chat messages when gray items are auto-sold.
 - `0`: Disable sale chat messages for quieter operation and slightly less overhead.
+
+The catch-up sweep has no separate toggle: it follows `JunkToGoldPlus.Enable` and runs once per
+login while the module is on.
